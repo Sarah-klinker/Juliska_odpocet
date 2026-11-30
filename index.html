@@ -4,132 +4,194 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="robots" content="noindex">
   <title>Odpočet do premiéry filmu JULISKA</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&amp;display=swap" rel="stylesheet">
-  <!--
-    Odpočet premiéry filmu JULISKA pro vložení do článku.
-    Termín se mění v objektu PREMIERE na začátku skriptu,
-    nebo v adrese: ?date=2026-12-03&time=07:30&title=JULISKA
-    Čas je vždy Europe/Prague.
-    Výchozí okamžik: 2026-12-03T07:30:00+01:00
-  -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%236b3a2a'/%3E%3C/svg%3E">
   <style>
     :root {
       color-scheme: light;
-      --bar: #1D1E19;
+      --ink: #2c2420;
+      --muted: #5c534c;
+      --brick: #6b3a2a;
+      --clay: #8c4a32;
+      --line: rgba(107, 58, 42, 0.28);
+      --desk: #e7e0d6;
       --paper: #fff;
-      --sans: Poppins, "Segoe UI", system-ui, sans-serif;
+      --code: #f7f3ee;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Liberation Serif", "Noto Serif", "Times New Roman", serif;
+      --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", "Liberation Mono", monospace;
     }
 
     * { box-sizing: border-box; }
 
-    html, body {
-      margin: 0;
-      background: transparent;
-    }
+    html { background: var(--desk); }
 
     body {
-      color: var(--bar);
-      font-family: var(--sans);
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      line-height: 1.55;
+      background: var(--desk);
     }
 
-    .widget {
-      width: min(100%, 400px);
+    .sheet {
+      max-width: 40rem;
+      margin: 1.75rem auto 3rem;
+      padding: 2.4rem 1.8rem 3rem;
+      background: var(--paper);
     }
 
-    .lead {
-      margin: 0 0 8px;
-      color: var(--bar);
-      font-family: var(--sans);
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.35;
-    }
-
-    .bar {
+    .kicker {
       display: flex;
       align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 80px;
-      background: var(--bar);
-      color: #fff;
-    }
-
-    .units {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      width: 100%;
-    }
-
-    .unit {
-      text-align: center;
-      min-width: 0;
-    }
-
-    .num {
-      display: block;
+      gap: 0.55em;
+      margin: 0 0 0.8rem;
       font-family: var(--sans);
-      font-size: 36px;
-      font-weight: 400;
-      line-height: 1;
-      color: #fff;
-      font-variant-numeric: tabular-nums lining-nums;
-      font-feature-settings: "tnum" 1, "lnum" 1;
-      font-kerning: none;
-    }
-
-    .lbl {
-      display: block;
-      margin-top: 3px;
-      font-family: var(--sans);
-      font-size: 10px;
-      font-weight: 500;
-      line-height: 1;
-      letter-spacing: 0.04em;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: #fff;
-      white-space: nowrap;
+      color: var(--brick);
     }
 
-    .done {
-      padding: 0 14px;
-      text-align: center;
+    .mark {
+      width: 0.55em;
+      height: 0.55em;
+      background: var(--clay);
     }
 
-    .done-text {
-      margin: 0;
-      font-family: var(--sans);
-      font-size: 12px;
-      font-weight: 500;
-      line-height: 1.35;
-      color: #fff;
+    h1, h2 {
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.15;
     }
 
-    .done-text a {
-      color: #fff;
-      text-underline-offset: 0.15em;
+    h1 {
+      margin: 0 0 0.9rem;
+      font-size: 2.15rem;
     }
 
-    a:focus-visible {
-      outline: 2px solid #fff;
+    h2 {
+      margin: 2.2rem 0 0.7rem;
+      font-size: 1.45rem;
+    }
+
+    p { margin: 0.7rem 0; }
+
+    a { color: var(--brick); text-underline-offset: 0.16em; }
+
+    a:hover { color: #4a2c24; }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--brick);
       outline-offset: 3px;
     }
 
-    .noscript {
-      margin: 8px 0 0;
-      font-family: var(--sans);
-      font-size: 12px;
-      line-height: 1.4;
-      color: var(--bar);
+    .lead { font-size: 1.12rem; }
+
+    .frame {
+      margin: 1.1rem 0 0.4rem;
     }
 
-    .units[hidden],
-    .done[hidden] {
-      display: none !important;
+    iframe {
+      display: block;
+      width: 100%;
+      height: 130px;
+      border: 0;
+      background: #fff;
+    }
+
+    .caption {
+      margin-top: 0.35rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-style: italic;
+    }
+
+    .switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.1rem;
+      margin: 0.8rem 0 0;
+    }
+
+    .switch button {
+      min-height: 44px;
+      padding: 0.4rem 0;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      background: transparent;
+      color: var(--brick);
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .switch button[aria-pressed="true"] {
+      color: var(--ink);
+      border-bottom-color: var(--brick);
+    }
+
+    pre {
+      margin: 0.9rem 0;
+      padding: 0.95rem 1rem;
+      overflow-x: auto;
+      background: var(--code);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      white-space: pre;
+    }
+
+    code, .token {
+      font-family: var(--mono);
+    }
+
+    .token {
+      color: var(--brick);
+      font-weight: 600;
+    }
+
+    .copy {
+      min-height: 44px;
+      padding: 0.7rem 1rem;
+      border: 0;
+      background: var(--brick);
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .copy:hover { background: #542e22; }
+
+    ol { margin: 0.7rem 0; padding-left: 1.2rem; }
+
+    li { margin: 0.35rem 0; }
+
+    .note {
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    footer {
+      margin-top: 2.4rem;
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
     .sr-only {
@@ -144,329 +206,144 @@
       border: 0;
     }
 
-    @media (max-width: 360px) {
-      .num { font-size: 28px; }
-      .lbl {
-        font-size: 9px;
-        letter-spacing: 0.02em;
+    @media (max-width: 640px) {
+      .sheet {
+        margin: 0;
+        padding: 1.5rem 1.05rem 2.4rem;
       }
+
+      h1 { font-size: 1.75rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
-  <div class="widget">
-    <p class="lead" id="lead">Do premiéry filmu Rezidence Juliska zbývá:</p>
-    <div class="bar">
-      <div class="units" id="units" aria-hidden="true">
-        <div class="unit">
-          <span class="num" id="n-days">00</span>
-          <span class="lbl">dní</span>
-        </div>
-        <div class="unit">
-          <span class="num" id="n-hours">00</span>
-          <span class="lbl">hodin</span>
-        </div>
-        <div class="unit">
-          <span class="num" id="n-minutes">00</span>
-          <span class="lbl">minut</span>
-        </div>
-        <div class="unit">
-          <span class="num" id="n-seconds">00</span>
-          <span class="lbl">vteřin</span>
-        </div>
-      </div>
+  <article class="sheet">
+    <p class="kicker"><span class="mark" aria-hidden="true"></span>Klinker Centrum</p>
+    <h1>Odpočet do premiéry filmu JULISKA</h1>
+    <p class="lead">Ano, jde to. Odpočet končí ve čtvrtek 3.&nbsp;prosince 2026 v&nbsp;7:30, čas Praha. Nejspolehlivější je iframe, protože redakční systém článku typicky smaže značku script. Odpočet je jeden soubor. Vystavíte ho na GitHub Pages, nebo na jakémkoli statickém hostingu, a do článku vložíte jen okno, které na něj ukazuje.</p>
 
-      <div class="done" id="done" hidden>
-        <p class="done-text">Film je ke zhlédnutí na webu <a href="https://www.klinkercentrum.cz/novinka-film-juliska-bod-architekti" target="_blank" rel="noopener noreferrer">Klinker&nbsp;Centrum<span class="sr-only"> (otevře se v novém okně)</span></a> a na <a href="https://www.earch.cz/" target="_blank" rel="noopener noreferrer">earch.cz<span class="sr-only"> (otevře se v novém okně)</span></a>.</p>
-      </div>
+    <h2>Náhled v článku</h2>
+    <p>Takto odpočet sedí ve sloupci na bílém pozadí. Pruh má 400×80&nbsp;px, okno v článku je vysoké 130&nbsp;px.</p>
+    <div class="frame">
+      <iframe
+        id="preview-frame"
+        src="embed/"
+        title="Odpočet do premiéry filmu JULISKA"
+        width="100%"
+        height="130"
+        frameborder="0"
+        style="border:0;width:100%;height:130px;"
+      ></iframe>
+    </div>
+    <p class="caption">Čísla se mění každou sekundu. Pod nimi jsou popisky DNÍ, HODIN, MINUT a VTEŘIN.</p>
+    <div class="switch">
+      <button type="button" id="show-live" aria-pressed="true">Živý odpočet</button>
+      <button type="button" id="show-done" aria-pressed="false">Stav po premiéře</button>
     </div>
 
-    <p class="sr-only" id="live" aria-live="polite" aria-atomic="true"></p>
-    <noscript>
-      <p class="noscript">Odpočet potřebuje JavaScript. Premiéra filmu JULISKA je ve čtvrtek 3. prosince 2026 v 7:30 (čas Europe/Prague).</p>
-    </noscript>
-  </div>
+    <h2>Kód pro článek</h2>
+    <p>Až bude soubor veřejně dostupný, vložte do článku tento iframe. V adrese je záměrně <span class="token">VAS-UCET</span>. Nahraďte ho názvem svého účtu na GitHubu. Než stránku zveřejníte, je to jen zástupná adresa, například <span class="token">https://VAS-UCET.github.io/juliska-odpocet/embed/</span>.</p>
+    <pre id="snippet"><code>&lt;iframe
+  src="https://VAS-UCET.github.io/juliska-odpocet/embed/"
+  title="Odpočet do premiéry filmu JULISKA"
+  width="100%"
+  height="130"
+  frameborder="0"
+  loading="lazy"
+  style="border:0;width:100%;max-width:100%;"
+&gt;&lt;/iframe&gt;</code></pre>
+    <button type="button" class="copy" id="copy">Zkopírovat kód</button>
+    <p class="sr-only" id="copy-status" role="status"></p>
+    <p class="caption">Náhled výše bere soubor z této stránky. Do článku kopírujte kód s veřejnou adresou, ne adresu z náhledu.</p>
+
+    <h2>Zveřejnění na GitHub Pages</h2>
+    <ol>
+      <li>Na GitHubu vytvořte veřejný repozitář, například <span class="token">juliska-odpocet</span>.</li>
+      <li>Nahrajte do něj tyto soubory: <span class="token">index.html</span>, <span class="token">README.md</span>, složku <span class="token">embed</span> a soubor <span class="token">.nojekyll</span>. Ten GitHubu říká, ať stránku nespouští přes Jekyll.</li>
+      <li>V repozitáři otevřete Settings → Pages. Jako zdroj zvolte větev <span class="token">main</span> a složku <span class="token">/ (root)</span>.</li>
+      <li>Po chvíli bude náhled na <span class="token">https://VAS-UCET.github.io/juliska-odpocet/</span> a odpočet na <span class="token">https://VAS-UCET.github.io/juliska-odpocet/embed/</span>.</li>
+      <li>Tuto adresu odpočtu vložte do atributu <span class="token">src</span> v iframe.</li>
+    </ol>
+    <p>Stejný soubor lze vystavit i jinde. V iframe musí být veřejná adresa souboru <span class="token">embed/index.html</span>.</p>
+    <p>Místně stránku otevřete příkazem <span class="token">python3 -m http.server 4178 --bind 127.0.0.1</span> a v prohlížeči přejděte na <span class="token">http://127.0.0.1:4178/</span>. Soubor neotevírejte přímo z disku.</p>
+
+    <h2>Změna času premiéry</h2>
+    <p>Termín je na jednom místě, na začátku skriptu v souboru <span class="token">embed/index.html</span>:</p>
+    <pre><code>const PREMIERE = {
+  date: "2026-12-03",
+  time: "07:30",
+  title: "JULISKA",
+  timeZone: "Europe/Prague",
+};</code></pre>
+    <p>Výchozí premiéra je čtvrtek 3.&nbsp;prosince 2026 v&nbsp;7:30. To je okamžik <span class="token">2026-12-03T07:30:00+01:00</span>, středoevropský čas. Prosinec je UTC+1, ne letní čas. Odpočet ho počítá v pásmu Europe/Prague, takže premiéra nastane pro všechny stejně, bez ohledu na časové pásmo prohlížeče.</p>
+    <p>Bez úpravy souboru lze termín změnit v adrese iframe. Hodnota <span class="token">time</span> je vždy čas v Praze.</p>
+    <pre><code>embed/?date=2026-12-03&amp;time=18:30&amp;title=JULISKA</code></pre>
+    <ul>
+      <li><span class="token">date</span> ve tvaru RRRR-MM-DD</li>
+      <li><span class="token">time</span> ve tvaru HH:MM</li>
+      <li><span class="token">title</span> je text nadpisu</li>
+    </ul>
+    <p>Neplatné hodnoty se ignorují a zůstane termín ze souboru.</p>
+
+    <h2>Až odpočet doběhne</h2>
+    <p>V okamžiku premiéry čísla zmizí. Místo nich se objeví věta, že film je ke zhlédnutí na webu Klinker Centrum a na earch.cz. Odkaz Klinker Centrum vede na <a href="https://www.klinkercentrum.cz/novinka-film-juliska-bod-architekti">článek o filmu</a>, odkaz earch.cz na <a href="https://www.earch.cz/">https://www.earch.cz/</a>. Žádná jiná adresa filmu v odpočtu není. Záporná čísla se neukážou.</p>
+    <p>Tlačítko „Stav po premiéře“ jen přehraje hotový stav pomocí data v minulosti. Soubor s termínem nemění.</p>
+
+    <h2>Když redakce iframe nepustí</h2>
+    <p>Editor článku musí iframe povolit. Když vizuální editor smaže i iframe, kód do stránky vloží ten, kdo spravuje šablonu webu, ne redaktor v editoru.</p>
+    <p>Soubor <span class="token">embed/index.html</span> je celý odpočet v jednom souboru, včetně CSS a JavaScriptu. Dá se vložit přímo jen tam, kde redakce surový kód i se značkou script nechá projít. U článku na klinkercentrum.cz s tím nepočítejte. Iframe je jistější cesta.</p>
+
+    <footer>Klinker Centrum · film JULISKA · 3. 12. 2026, 7:30</footer>
+  </article>
 
   <script>
-    /* ============================================================
-       PREMIÉRA — jediné místo, kde se mění termín.
-       Datum a čas jsou v pásmu Europe/Prague.
-       3. 12. 2026 7:30 = 2026-12-03T07:30:00+01:00 (prosinec je CET, UTC+1).
-       Adresa může termín přepsat bez úpravy souboru:
-       ?date=2026-12-03&time=07:30&title=JULISKA
-       ============================================================ */
-    const PREMIERE = {
-      date: "2026-12-03",
-      time: "07:30",
-      title: "JULISKA",
-      timeZone: "Europe/Prague",
-    };
-
     (function () {
-      const els = {
-        title: document.getElementById("title"),
-        when: document.getElementById("when"),
-        units: document.getElementById("units"),
-        done: document.getElementById("done"),
-        live: document.getElementById("live"),
-        days: document.getElementById("n-days"),
-        hours: document.getElementById("n-hours"),
-        minutes: document.getElementById("n-minutes"),
-        seconds: document.getElementById("n-seconds"),
-      };
+      const frame = document.getElementById("preview-frame");
+      const liveBtn = document.getElementById("show-live");
+      const doneBtn = document.getElementById("show-done");
+      const snippet = document.getElementById("snippet");
+      const copyBtn = document.getElementById("copy");
+      const copyStatus = document.getElementById("copy-status");
+      let resetTimer = 0;
 
-      const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      let primed = false;
-      let finished = false;
-      let timer = 0;
-      let announcedKey = "";
-
-      function tzOffsetMs(instant, timeZone) {
-        const dtf = new Intl.DateTimeFormat("en-US", {
-          timeZone: timeZone,
-          hourCycle: "h23",
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-        });
-        const map = {};
-        dtf.formatToParts(instant).forEach(function (part) {
-          if (part.type !== "literal") map[part.type] = part.value;
-        });
-        const asUTC = Date.UTC(
-          Number(map.year),
-          Number(map.month) - 1,
-          Number(map.day),
-          Number(map.hour) % 24,
-          Number(map.minute),
-          Number(map.second)
-        );
-        return asUTC - instant.getTime();
+      function show(which) {
+        const done = which === "done";
+        frame.src = done ? "embed/?date=2026-11-29&time=07:30" : "embed/";
+        liveBtn.setAttribute("aria-pressed", done ? "false" : "true");
+        doneBtn.setAttribute("aria-pressed", done ? "true" : "false");
       }
 
-      function pragueInstant(dateStr, timeStr) {
-        const matchD = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr || "");
-        const matchT = /^(\d{2}):(\d{2})$/.exec(timeStr || "");
-        if (!matchD || !matchT) return null;
-        const y = Number(matchD[1]);
-        const m = Number(matchD[2]);
-        const d = Number(matchD[3]);
-        const hh = Number(matchT[1]);
-        const mm = Number(matchT[2]);
-        if (m < 1 || m > 12 || d < 1 || d > 31 || hh > 23 || mm > 59) return null;
+      liveBtn.addEventListener("click", function () { show("live"); });
+      doneBtn.addEventListener("click", function () { show("done"); });
 
-        const utcGuess = Date.UTC(y, m - 1, d, hh, mm, 0);
-        let offset = tzOffsetMs(new Date(utcGuess), PREMIERE.timeZone);
-        let utc = utcGuess - offset;
-        offset = tzOffsetMs(new Date(utc), PREMIERE.timeZone);
-        utc = utcGuess - offset;
-
-        const check = new Date(utc);
-        const dtf = new Intl.DateTimeFormat("en-US", {
-          timeZone: PREMIERE.timeZone,
-          hourCycle: "h23",
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-          hour: "2-digit",
-          minute: "2-digit",
-        });
-        const map = {};
-        dtf.formatToParts(check).forEach(function (part) {
-          if (part.type !== "literal") map[part.type] = part.value;
-        });
-        if (
-          Number(map.year) !== y ||
-          Number(map.month) !== m ||
-          Number(map.day) !== d ||
-          Number(map.hour) % 24 !== hh ||
-          Number(map.minute) !== mm
-        ) {
-          return null;
+      copyBtn.addEventListener("click", async function () {
+        const text = snippet.textContent.trim();
+        let ok = false;
+        try {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        } catch (err) {
+          const range = document.createRange();
+          range.selectNodeContents(snippet);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
         }
-        return check;
-      }
-
-      function formatOffsetISO(instant) {
-        const dtf = new Intl.DateTimeFormat("en-CA", {
-          timeZone: PREMIERE.timeZone,
-          hourCycle: "h23",
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-        });
-        const map = {};
-        dtf.formatToParts(instant).forEach(function (part) {
-          if (part.type !== "literal") map[part.type] = part.value;
-        });
-        const offsetMin = Math.round(tzOffsetMs(instant, PREMIERE.timeZone) / 60000);
-        const sign = offsetMin >= 0 ? "+" : "-";
-        const abs = Math.abs(offsetMin);
-        const oh = String(Math.floor(abs / 60)).padStart(2, "0");
-        const om = String(abs % 60).padStart(2, "0");
-        const hh = String(Number(map.hour) % 24).padStart(2, "0");
-        return map.year + "-" + map.month + "-" + map.day + "T" + hh + ":" + map.minute + ":" + map.second + sign + oh + ":" + om;
-      }
-
-      function formatCzechDate(instant) {
-        return new Intl.DateTimeFormat("cs-CZ", {
-          timeZone: PREMIERE.timeZone,
-          weekday: "long",
-          day: "numeric",
-          month: "long",
-          year: "numeric",
-        }).format(instant).replace(/[\u00a0\u202f]/g, " ");
-      }
-
-      function cleanTitle(value) {
-        if (!value) return "";
-        return value.replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, 80);
-      }
-
-      function validTime(value) {
-        if (!value) return "";
-        const match = /^(\d{2}):(\d{2})(?::\d{2})?$/.exec(value.trim());
-        if (!match) return "";
-        return match[1] + ":" + match[2];
-      }
-
-      function validDate(value) {
-        if (!value) return "";
-        return /^\d{4}-\d{2}-\d{2}$/.test(value.trim()) ? value.trim() : "";
-      }
-
-      function plural(n, one, few, many) {
-        if (n === 1) return one;
-        if (n >= 2 && n <= 4) return few;
-        return many;
-      }
-
-      function verb(n) {
-        if (n >= 2 && n <= 4) return "zbývají";
-        return "zbývá";
-      }
-
-      function announcement(parts, title) {
-        const items = [];
-        if (parts.days) items.push(parts.days + "\u00a0" + plural(parts.days, "den", "dny", "dní"));
-        if (parts.hours) items.push(parts.hours + "\u00a0" + plural(parts.hours, "hodina", "hodiny", "hodin"));
-        if (parts.minutes) items.push(parts.minutes + "\u00a0" + plural(parts.minutes, "minuta", "minuty", "minut"));
-        if (!items.length) return "Do premiéry filmu „" + title + "“ zbývá méně než jedna minuta.";
-        const first = parts.days || parts.hours || parts.minutes;
-        const list = items.length === 1 ? items[0] : items.slice(0, -1).join(", ") + " a " + items[items.length - 1];
-        return "Do premiéry filmu „" + title + "“ " + verb(first) + " " + list + ".";
-      }
-
-      function doneAnnouncement(title) {
-        return "Premiéra proběhla. Film „" + title + "“ je nyní ke zhlédnutí na webu Klinker Centrum a na earch.cz.";
-      }
-
-      function resolve() {
-        const params = new URLSearchParams(window.location.search);
-        let date = validDate(params.get("date")) || PREMIERE.date;
-        let time = validTime(params.get("time")) || PREMIERE.time;
-        const title = cleanTitle(params.get("title")) || PREMIERE.title;
-        let instant = pragueInstant(date, time);
-        if (!instant) {
-          date = PREMIERE.date;
-          time = PREMIERE.time;
-          instant = pragueInstant(date, time);
-        }
-        return { instant: instant, date: date, time: time, title: title };
-      }
-
-      function setNum(el, value, tick) {
-        const text = String(Math.max(0, value)).padStart(2, "0");
-        if (el.textContent === text) return;
-        el.textContent = text;
-        if (primed && tick && !motion.matches) {
-          el.classList.remove("is-tick");
-          void el.offsetWidth;
-          el.classList.add("is-tick");
-        }
-      }
-
-      function showDone(title) {
-        if (finished) return;
-        finished = true;
-        window.clearTimeout(timer);
-        els.units.hidden = true;
-        els.done.hidden = false;
-        var lead = document.getElementById("lead");
-        if (lead) lead.textContent = "Film Rezidence Juliska je online";
-        const message = doneAnnouncement(title);
-        if (announcedKey !== message) {
-          announcedKey = message;
-          els.live.textContent = message;
-        }
-      }
-
-      function render(state) {
-        const diff = state.instant.getTime() - Date.now();
-        if (diff <= 0) {
-          showDone(state.title);
-          return;
-        }
-        const total = Math.floor(diff / 1000);
-        const parts = {
-          days: Math.floor(total / 86400),
-          hours: Math.floor((total % 86400) / 3600),
-          minutes: Math.floor((total % 3600) / 60),
-          seconds: total % 60,
-        };
-        setNum(els.days, parts.days, false);
-        setNum(els.hours, parts.hours, false);
-        setNum(els.minutes, parts.minutes, false);
-        setNum(els.seconds, parts.seconds, true);
-        const key = parts.days + ":" + parts.hours + ":" + parts.minutes;
-        if (key !== announcedKey) {
-          announcedKey = key;
-          els.live.textContent = announcement(parts, state.title);
-        }
-      }
-
-      function failSoft() {
-        els.units.hidden = true;
-        els.done.hidden = true;
-        els.live.textContent = "Premiéra filmu JULISKA je ve čtvrtek 3. prosince 2026 v 7:30.";
-        document.documentElement.classList.add("is-ready");
-      }
-
-      try {
-        const state = resolve();
-        if (!state.instant) {
-          failSoft();
-          return;
-        }
-        if (els.title) els.title.textContent = state.title;
-        if (els.when) {
-          els.when.textContent = formatCzechDate(state.instant) + " · " + state.time.replace(/^0/, "");
-          els.when.setAttribute("datetime", formatOffsetISO(state.instant));
-          document.documentElement.dataset.premiere = els.when.getAttribute("datetime");
-        } else {
-          document.documentElement.dataset.premiere = formatOffsetISO(state.instant);
-        }
-        render(state);
-        primed = true;
-        document.documentElement.classList.add("is-ready");
-
-        if (!finished) {
-          (function loop() {
-            render(state);
-            if (finished) return;
-            const delay = 1000 - (Date.now() % 1000) + 20;
-            timer = window.setTimeout(loop, delay);
-          })();
-        }
-      } catch (err) {
-        failSoft();
-      }
+        copyBtn.textContent = ok ? "Zkopírováno" : "Označeno";
+        copyStatus.textContent = ok
+          ? "Kód je ve schránce."
+          : "Kód je označený. Zkopírujte ho ručně.";
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(function () {
+          copyBtn.textContent = "Zkopírovat kód";
+          copyStatus.textContent = "";
+        }, 2500);
+      });
     })();
   </script>
 </body>
